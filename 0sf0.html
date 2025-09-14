@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>SF — My Socials</title>
+
+  <!-- Font Awesome for icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+  <style>
+    body {
+      margin: 0;
+      font-family: "Courier New", Courier, monospace;
+      background: #000;
+      color: #00ff6a;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+    }
+
+    #matrix {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      background: #000;
+    }
+
+    /* Welcome screen */
+    #welcome {
+      position: relative;
+      z-index: 5;
+      text-align: center;
+    }
+    #welcome h1 {
+      font-size: 28px;
+      color: #7cffb2;
+      margin-bottom: 20px;
+      text-shadow: 0 0 15px rgba(0,255,128,0.2);
+    }
+    #welcome button {
+      padding: 12px 28px;
+      font-size: 18px;
+      border: 1px solid rgba(0,255,128,0.2);
+      background: transparent;
+      color: #00ff6a;
+      cursor: pointer;
+      border-radius: 6px;
+      transition: 0.3s;
+    }
+    #welcome button:hover {
+      background: rgba(0,255,128,0.1);
+      transform: scale(1.05);
+    }
+
+    /* Socials */
+    #socials {
+      display: none;
+      position: relative;
+      z-index: 5;
+      text-align: center;
+    }
+    #socials h1 {
+      font-size: 26px;
+      margin-bottom: 20px;
+      color: #7cffb2;
+      text-shadow: 0 0 15px rgba(0,255,128,0.2);
+    }
+    .socials {
+      display: flex;
+      gap: 20px;
+      justify-content: center;
+    }
+    .socials a {
+      width: 60px;
+      height: 60px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 28px;
+      color: #fff;
+      text-decoration: none;
+      transition: transform 0.2s;
+    }
+    .socials a:hover {
+      transform: scale(1.1);
+    }
+    .instagram { background: #e4405f; }
+    .tiktok { background: #000; }
+    .snapchat { background: #fffc00; color: #000; }
+  </style>
+</head>
+<body>
+  <!-- Matrix canvas -->
+  <canvas id="matrix"></canvas>
+
+  <!-- Welcome screen -->
+  <div id="welcome">
+    <h1>Welcome, SF</h1>
+    <p>Press the button to enter</p>
+    <button onclick="enterSite()">ENTER</button>
+  </div>
+
+  <!-- Socials -->
+  <div id="socials">
+    <h1>SF — Social Links</h1>
+    <div class="socials">
+      <a href="https://instagram.com/dsf7" target="_blank" class="instagram">
+        <i class="fab fa-instagram"></i>
+      </a>
+      <a href="https://tiktok.com/@0sf0" target="_blank" class="tiktok">
+        <i class="fab fa-tiktok"></i>
+      </a>
+      <a href="https://snapchat.com/add/sa5f7" target="_blank" class="snapchat">
+        <i class="fab fa-snapchat-ghost"></i>
+      </a>
+    </div>
+  </div>
+
+  <script>
+    // Matrix rain
+    const canvas = document.getElementById('matrix');
+    const ctx = canvas.getContext('2d');
+    canvas.height = window.innerHeight;
+    canvas.width = window.innerWidth;
+    const letters = '01';
+    const fontSize = 14;
+    const columns = canvas.width / fontSize;
+    const drops = Array(Math.floor(columns)).fill(1);
+
+    function draw() {
+      ctx.fillStyle = 'rgba(0,0,0,0.1)';
+      ctx.fillRect(0,0,canvas.width,canvas.height);
+      ctx.fillStyle = '#00ff6a';
+      ctx.font = fontSize + 'px Courier New';
+      for(let i=0;i<drops.length;i++) {
+        const text = letters.charAt(Math.floor(Math.random()*letters.length));
+        ctx.fillText(text,i*fontSize,drops[i]*fontSize);
+        if(drops[i]*fontSize > canvas.height && Math.random()>0.975){ drops[i]=0; }
+        drops[i]++;
+      }
+    }
+    setInterval(draw,33);
+
+    // Enter button
+    function enterSite() {
+      document.getElementById("welcome").style.display = "none";
+      document.getElementById("socials").style.display = "block";
+    }
+  </script>
+</body>
+</html>
